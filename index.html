@@ -11,9 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="فزعة">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -237,9 +235,38 @@ const sb = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 let packages = [], selected = null, tick = null, vTick = null, busy = false;
 
-/* ---------- PWA: Service Worker ---------- */
+/* ---------- PWA: Manifest + Service Worker (لا يحتاج ملفات إضافية) ---------- */
+let ICON_URL="";
+const LOGO_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13305A"/><stop offset="1" stop-color="#0F5132"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><path d="M70.98 28.72A30 30 0 1 1 42.79 18.46" fill="none" stroke="#4ADE80" stroke-width="6" stroke-linecap="round"/><path d="M53 29 37 51h10l-4 16 17-23H50z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+function drawIcon(size){
+  return new Promise((res)=>{
+    const img=new Image();
+    img.onload=()=>{ const c=document.createElement("canvas"); c.width=c.height=size; c.getContext("2d").drawImage(img,0,0,size,size); res(c.toDataURL("image/png")); };
+    img.onerror=()=>res("");
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(LOGO_SVG);
+  });
+}
+async function pickIcon(names,fallback){
+  for(const n of names){
+    try{ const u=new URL(n,location.href).href; const r=await fetch(u,{method:"HEAD"}); if(r.ok) return u; }catch(_){}
+  }
+  return fallback;
+}
+(async()=>{
+  const [d192,d512]=await Promise.all([drawIcon(192),drawIcon(512)]);
+  const i192=await pickIcon(["icon-192.png","icon-192%20(1).png"],d192);
+  const i512=await pickIcon(["icon-512.png","icon-512%20(2).png"],d512);
+  if(!i192||!i512) return;
+  ICON_URL=i192;
+  const base=new URL("./",location.href).href;
+  const m={name:"فزعة - باقات إنترنت مؤقتة",short_name:"فزعة",description:"اشترِ باقة إنترنت مؤقتة واحصل على كود التفعيل فوراً.",lang:"ar",dir:"rtl",display:"standalone",orientation:"portrait",
+    background_color:"#0B1F3A",theme_color:"#0B1F3A",start_url:base,scope:base,
+    icons:[{src:i192,sizes:"192x192",type:"image/png",purpose:"any"},{src:i512,sizes:"512x512",type:"image/png",purpose:"any"},{src:i512,sizes:"512x512",type:"image/png",purpose:"maskable"}]};
+  const l=document.createElement("link"); l.rel="manifest";
+  l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));
+  document.head.appendChild(l);
+})();
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").then((r)=>{ swReg=r; }).catch(()=>{}); }); }
-
 /* ---------- أدوات ---------- */
 function toast(t){ const e=$("#toast"); e.textContent=t; e.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("show"),2000); }
 function setLive(on, txt){ $("#liveDot").classList.toggle("on",on); $("#liveTxt").textContent=txt; }
@@ -440,7 +467,7 @@ function banner(title,body,type){
 }
 async function systemNotify(title,body,tag){
   if(!sysAllowed()) return;
-  const opts={body,icon:"icon-192.png",badge:"icon-192.png",tag:tag||undefined,dir:"rtl",lang:"ar"};
+  const opts={body,icon:ICON_URL||undefined,badge:ICON_URL||undefined,tag:tag||undefined,dir:"rtl",lang:"ar"};
   try{ const reg=swReg||(await navigator.serviceWorker.getRegistration()); if(reg){ await reg.showNotification(title,opts); return; } }catch(_){}
   try{ new Notification(title,opts); }catch(_){}
 }
