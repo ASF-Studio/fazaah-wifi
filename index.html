@@ -25,7 +25,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Tajawal',-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);
   padding-bottom:env(safe-area-inset-bottom);line-height:1.6;overflow-x:hidden}
-button,input{font-family:inherit}
+button,input,select{font-family:inherit}
 .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,var(--green) 100%);color:#fff;
   padding:calc(env(safe-area-inset-top) + 28px) 20px 64px;position:relative;overflow:hidden;text-align:center}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:28px;animation:fadeDown .7s both}
@@ -75,8 +75,8 @@ main{max-width:980px;margin:-34px auto 0;padding:0 16px 40px;position:relative}
 .panel{background:#fff;border-radius:20px;padding:24px 20px;box-shadow:var(--shadow);max-width:520px;margin:0 auto}
 .panel h2{margin:0 0 6px;font-size:22px}.panel p{margin:0 0 16px;color:var(--muted)}
 label{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
-input.f{width:100%;border:2px solid var(--line);border-radius:12px;padding:13px 14px;font-size:17px;background:#FAFCFB;color:var(--text);outline:none;transition:.2s}
-input.f:focus{border-color:var(--green2);background:#fff}
+input.f,select.f{width:100%;border:2px solid var(--line);border-radius:12px;padding:13px 14px;font-size:17px;background:#FAFCFB;color:var(--text);outline:none;transition:.2s}
+input.f:focus,select.f:focus{border-color:var(--green2);background:#fff}
 input.code{text-align:center;letter-spacing:3px;font-weight:800;direction:ltr;text-transform:uppercase}
 .modal{position:fixed;inset:0;background:rgba(11,31,58,.55);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.open{display:flex;animation:fade .25s both}
@@ -128,6 +128,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
 .nitem{display:flex;gap:12px;padding:12px 10px;border-radius:14px;margin-top:8px;background:#F7FAF9}.nitem.unread{background:var(--mint)}
 .steps{list-style:none;padding:0;margin:14px 0}.steps li{display:flex;gap:12px;align-items:center;margin:12px 0}
 .steps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+
+/* بنك العائلة */
+.acct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0 4px;background:#FAFCFB}
+.acct small{display:block;color:var(--muted);font-size:12px}
+.acct b{font-size:17px}
+.acct .bal{color:var(--green);text-align:left}
+.lnk{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;cursor:pointer;padding:6px 0;margin-top:4px}
+.paynote{background:#FFF8E6;border:1px solid #F3DFA2;color:#7A5B00;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -181,14 +189,34 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30p
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="sheet" id="sheet">
-    <div id="orderForm">
+    <div id="loginForm" class="hidden">
+      <h2>سجّل دخولك ببنك العائلة</h2>
+      <p style="color:var(--muted);margin:4px 0 0">الدفع يتم من رصيدك في بنك العائلة.</p>
+      <label for="bUser">الحساب</label>
+      <select id="bUser" class="f">
+        <option value="azooz">عزوز</option>
+        <option value="sahab">سحاب</option>
+      </select>
+      <label for="bPin">الرقم السري</label>
+      <input id="bPin" class="f" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" style="direction:ltr;text-align:center;letter-spacing:6px">
+      <div class="err-t" id="lErr"></div>
+      <button class="btn" id="bLogin" type="button">دخول</button>
+      <button class="btn ghost" id="lCancel" type="button">إلغاء</button>
+    </div>
+    <div id="orderForm" class="hidden">
       <h2>تأكيد الطلب</h2>
       <div class="sum"><span id="mName">—</span><b id="mPrice">—</b></div>
       <div style="color:var(--muted);font-size:14px" id="mMeta"></div>
+      <div class="acct">
+        <div><small>حسابك في بنك العائلة</small><b id="aName">—</b></div>
+        <div class="bal"><small>رصيدك</small><b id="aBal">—</b></div>
+      </div>
+      <button class="lnk" id="bLogout" type="button">تبديل الحساب</button>
       <label for="cName">الاسم</label>
       <input id="cName" class="f" placeholder="اسمك الكريم" autocomplete="name">
       <label for="cPhone">رقم الجوال</label>
       <input id="cPhone" class="f" placeholder="05XXXXXXXX" inputmode="numeric" maxlength="10" autocomplete="tel" style="direction:ltr;text-align:right">
+      <div class="paynote" id="payNote"></div>
       <div class="err-t" id="oErr"></div>
       <button class="btn" id="payBtn">تأكيد الدفع والحصول على الكود</button>
       <button class="btn ghost" id="cancelBtn">إلغاء</button>
@@ -228,12 +256,65 @@ const SUPABASE_URL = "https://ayfxtomfqrantxmpqgof.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_2d8TzhMCRIuc6daKrObBGA_7i0jUIxe";
 /* ============================================== */
 
+/* بنك العائلة: الدخول والدفع (المبلغ يتحول لحساب عزوز) */
+const BANK_URL = "https://cursiwpgzaisednzpjsi.supabase.co";
+const BANK_KEY = "sb_publishable_hZ653h1LL_jnaHMLRw1-ng_vsSyQs57";
+const OWNER = "azooz";
+
 const $ = (s) => document.querySelector(s);
 const STORE = "faza3ah_session_v1";
+const BTOKEN = "faza3ah_bank_token";
 const configured = !SUPABASE_URL.includes("YOUR-PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR-ANON");
 const sb = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const sbBank = createClient(BANK_URL, BANK_KEY, { auth: { persistSession: false } });
 
 let packages = [], selected = null, tick = null, vTick = null, busy = false;
+let bankUser = null; /* {username, display_name, balance} */
+let bankToken = ""; try { bankToken = localStorage.getItem(BTOKEN) || ""; } catch (_) {}
+
+/* ---------- بنك العائلة ---------- */
+const money = (h) => (Number(h || 0) / 100).toFixed(2) + " ر.س";
+function normalizeDigits(v) {
+  return String(v == null ? "" : v).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
+}
+function newToken() {
+  const a = new Uint8Array(16);
+  try { crypto.getRandomValues(a); } catch (e) { for (let i = 0; i < 16; i++) a[i] = Math.random() * 256; }
+  return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function bankPull() {
+  const { data, error } = await sbBank.from("bank").select("data").eq("id", "main").maybeSingle();
+  if (error || !data || !data.data || !data.data.users) throw new Error("BANK_DOWN");
+  const db = data.data; db.sessions = db.sessions || {}; db.mama = db.mama || { pin: "1111" };
+  return db;
+}
+async function bankPush(db) {
+  const { error } = await sbBank.from("bank").upsert({ id: "main", data: db, updated_at: new Date().toISOString() });
+  if (error) throw new Error("BANK_DOWN");
+}
+/* اسحب آخر نسخة، عدّل، ادفع. */
+async function bankMutate(fn) {
+  const db = await bankPull();
+  const r = fn(db);
+  if (r && r.error) return r;
+  await bankPush(db);
+  return Object.assign({ ok: true }, r || {}, { db });
+}
+function bankLog(db, e) { e.t = Date.now(); db.log = db.log || []; db.log.unshift(e); if (db.log.length > 400) db.log.length = 400; }
+function setBankUser(db) {
+  const s = bankToken && db.sessions[bankToken];
+  const u = s && s.role === "user" && db.users[s.username];
+  if (!u || u.is_blocked) { bankUser = null; bankToken = ""; try { localStorage.removeItem(BTOKEN); } catch (_) {} return false; }
+  bankUser = { username: u.username, display_name: u.display_name, balance: Number(u.balance || 0) };
+  return true;
+}
+async function refreshBank() {
+  if (!bankToken) { bankUser = null; return; }
+  try { setBankUser(await bankPull()); } catch (_) { /* نبقي الحالة كما هي إذا تعذر الاتصال */ }
+}
+function bankPush2(messages) { /* إشعار عبر دالة notify في بنك العائلة، بدون انتظار */
+  try { sbBank.functions.invoke("notify", { body: { messages } }).catch(() => {}); } catch (_) {}
+}
 
 /* ---------- PWA: Manifest + Service Worker (لا يحتاج ملفات إضافية) ---------- */
 let ICON_URL="";
@@ -344,36 +425,134 @@ function subscribe(){
 function fillModal(){
   $("#mName").textContent=selected.name; $("#mPrice").textContent=fmtPrice(selected.price)+" ريال";
   $("#mMeta").textContent=fmtDur(selected.duration_minutes)+" • "+selected.speed_mbps+" Mbps";
+  updateAcct();
 }
-function openModal(){
+function updateAcct(){
+  if(!bankUser) return;
+  $("#aName").textContent=bankUser.display_name;
+  $("#aBal").textContent=money(bankUser.balance);
+  const owner=bankUser.username===OWNER, free=!selected||Number(selected.price)<=0;
+  $("#payNote").textContent=(owner||free)
+    ? (owner?"أنت صاحب فزعة، لن يُخصم منك شيء.":"هذه الباقة مجانية، لن يُخصم شيء.")
+    : "سيُخصم "+fmtPrice(selected.price)+" ريال من رصيدك ويُحوَّل إلى حساب عزوز.";
+}
+function showStage(){
+  const logged=!!bankUser;
+  $("#loginForm").classList.toggle("hidden",logged);
+  $("#orderForm").classList.toggle("hidden",!logged);
+  $("#orderDone").classList.add("hidden");
+  if(logged){ if(selected) fillModal(); if(!$("#cName").value) $("#cName").value=bankUser.display_name; }
+  else { $("#lErr").textContent=""; $("#bPin").value=""; }
+}
+async function openModal(){
   if(!selected) return;
-  fillModal(); $("#oErr").textContent=""; $("#orderForm").classList.remove("hidden"); $("#orderDone").classList.add("hidden");
+  $("#oErr").textContent="";
   $("#modal").classList.add("open"); $("#modal").setAttribute("aria-hidden","false");
-  setTimeout(()=>$("#cName").focus(),350);
+  showStage();
+  if(bankToken){ await refreshBank(); showStage(); }
+  setTimeout(()=>{ (bankUser?$("#cPhone"):$("#bPin")).focus(); },350);
 }
 function closeModal(){ $("#modal").classList.remove("open"); $("#modal").setAttribute("aria-hidden","true"); }
 $("#cancelBtn").addEventListener("click",closeModal);
+$("#lCancel").addEventListener("click",closeModal);
 $("#modal").addEventListener("click",(e)=>{ if(e.target.id==="modal") closeModal(); });
 $("#cPhone").addEventListener("input",(e)=>{ e.target.value=e.target.value.replace(/[^0-9]/g,""); });
 
+/* تسجيل الدخول ببنك العائلة */
+$("#bLogin").addEventListener("click",async()=>{
+  if(busy) return;
+  const name=$("#bUser").value, pin=normalizeDigits($("#bPin").value);
+  $("#lErr").textContent="";
+  if(!pin){ showErr($("#lErr"),"اكتب الرقم السري."); return; }
+  busy=true; const b=$("#bLogin"); b.disabled=true;
+  try{
+    const db=await bankPull(), u=db.users[name];
+    if(!u){ showErr($("#lErr"),"الحساب غير موجود."); return; }
+    if(u.is_blocked){ showErr($("#lErr"),"هذا الحساب موقوف."); return; }
+    if(pin!==String(u.pin)){ showErr($("#lErr"),"الرقم السري غير صحيح."); return; }
+    const t=newToken();
+    db.sessions[t]={role:"user",username:name,at:Date.now()};
+    await bankPush(db);
+    bankToken=t; try{ localStorage.setItem(BTOKEN,t); }catch(_){}
+    setBankUser(db); $("#cName").value=""; showStage();
+  }catch(e){ showErr($("#lErr"),"تعذر الاتصال ببنك العائلة. حاول مرة أخرى."); }
+  finally{ busy=false; b.disabled=false; }
+});
+$("#bPin").addEventListener("keydown",(e)=>{ if(e.key==="Enter") $("#bLogin").click(); });
+$("#bLogout").addEventListener("click",async()=>{
+  const t=bankToken; bankToken=""; bankUser=null; try{ localStorage.removeItem(BTOKEN); }catch(_){}
+  $("#cName").value=""; showStage();
+  try{ await bankMutate((db)=>{ delete db.sessions[t]; }); }catch(_){}
+});
+
+/* الدفع: خصم من المشتري وإضافة لعزوز، ثم إصدار الكود. وإذا فشل الكود يُسترجع المبلغ */
 $("#payBtn").addEventListener("click",async()=>{
-  if(busy||!selected) return;
+  if(busy||!selected||!bankUser) return;
   const name=$("#cName").value.trim(), phone=$("#cPhone").value.trim();
   if(name.length<2){ showErr($("#oErr"),"يرجى إدخال الاسم."); return; }
   if(!/^05[0-9]{8}$/.test(phone)){ showErr($("#oErr"),"رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام."); return; }
   busy=true; const btn=$("#payBtn"); btn.disabled=true; btn.textContent="جاري المعالجة..."; $("#oErr").textContent="";
-  const { data, error } = await sb.rpc("purchase_package",{ p_package_id:selected.id, p_name:name, p_phone:phone });
-  busy=false; btn.disabled=false; btn.textContent="تأكيد الدفع والحصول على الكود";
-  if(error||!data||!data.length){ showErr($("#oErr"),errMsg(error)); return; }
-  const r=data[0];
-  const sess={ code:r.out_code, pkg:r.out_package_name, endsAt:Date.now()+r.out_remaining*1000, order:r.out_order_id, dur:r.out_remaining };
-  localStorage.setItem(STORE,JSON.stringify(sess));
-  notify({title:"تم تأكيد طلبك",body:"كود التفعيل: "+sess.code,type:"success",quiet:true});
-  showDone(sess);
+  const pkg=selected, price=Math.round(Number(pkg.price)*100), buyer=bankUser.username;
+  const pay=buyer!==OWNER && price>0;
+  let charged=false, bankDb=null;
+  try{
+    if(pay){
+      const r=await bankMutate((db)=>{
+        const s=db.sessions[bankToken];
+        if(!s||s.role!=="user"||s.username!==buyer) return {error:"SESSION"};
+        const a=db.users[buyer], o=db.users[OWNER];
+        if(!a||a.is_blocked) return {error:"BLOCKED"};
+        if(!o) return {error:"NOOWNER"};
+        if(Number(a.balance)<price) return {error:"BALANCE"};
+        a.balance-=price; o.balance=Number(o.balance||0)+price;
+        bankLog(db,{k:"transfer",from:buyer,to:OWNER,type:"money",amount:price});
+      });
+      if(r.error){
+        const m={SESSION:"انتهت جلستك في بنك العائلة. سجّل الدخول من جديد.",BLOCKED:"حسابك موقوف.",NOOWNER:"تعذر تحديد حساب المستلم.",BALANCE:"رصيدك لا يكفي لهذه الباقة."}[r.error]||"تعذر الدفع.";
+        if(r.error==="SESSION"||r.error==="BLOCKED"){ bankToken=""; bankUser=null; try{ localStorage.removeItem(BTOKEN); }catch(_){} showStage(); showErr($("#lErr"),m); }
+        else showErr($("#oErr"),m);
+        return;
+      }
+      charged=true; bankDb=r.db;
+    }
+    const { data, error } = await sb.rpc("purchase_package",{ p_package_id:pkg.id, p_name:name, p_phone:phone });
+    if(error||!data||!data.length){
+      if(charged){
+        try{
+          await bankMutate((db)=>{
+            const a=db.users[buyer], o=db.users[OWNER];
+            o.balance=Number(o.balance||0)-price; a.balance=Number(a.balance||0)+price;
+            bankLog(db,{k:"transfer",from:OWNER,to:buyer,type:"money",amount:price});
+          });
+          showErr($("#oErr"),errMsg(error)+" لم يُخصم منك شيء، تم إرجاع المبلغ.");
+        }catch(_){ showErr($("#oErr"),errMsg(error)+" تعذر إرجاع المبلغ تلقائياً، تواصل مع عزوز."); }
+      } else showErr($("#oErr"),errMsg(error));
+      await refreshBank();
+      return;
+    }
+    const r=data[0];
+    const sess={ code:r.out_code, pkg:r.out_package_name, endsAt:Date.now()+r.out_remaining*1000, order:r.out_order_id, dur:r.out_remaining };
+    localStorage.setItem(STORE,JSON.stringify(sess));
+    if(charged&&bankDb){
+      const a=bankDb.users[buyer], o=bankDb.users[OWNER];
+      bankUser.balance=Number(a.balance||0);
+      bankPush2([
+        {to:OWNER,title:"إيداع وارد",body:"تم إيداع "+money(price)+" في حسابك من "+a.display_name+" (باقة "+pkg.name+" - فزعة).\nرصيدك الحالي: "+money(o.balance)},
+        {to:buyer,title:"عملية شراء",body:"تم خصم "+money(price)+" من حسابك — باقة "+pkg.name+" (فزعة).\nرصيدك الحالي: "+money(a.balance)}
+      ]);
+    }
+    notify({title:"تم تأكيد طلبك",body:"كود التفعيل: "+sess.code,type:"success",quiet:true});
+    showDone(sess);
+  }catch(e){
+    if(charged) showErr($("#oErr"),"حدث خطأ بعد الدفع. افتح بنك العائلة وتأكد من رصيدك، وتواصل مع عزوز إذا لم يصلك الكود.");
+    else showErr($("#oErr"),"تعذر الاتصال ببنك العائلة. حاول مرة أخرى.");
+  }finally{
+    busy=false; btn.disabled=false; btn.textContent="تأكيد الدفع والحصول على الكود";
+  }
 });
 
 function showDone(sess){
-  $("#orderForm").classList.add("hidden");
+  $("#orderForm").classList.add("hidden"); $("#loginForm").classList.add("hidden");
   const box=$("#orderDone"); box.classList.remove("hidden"); buildSessionView(box,sess,true); confetti(); addNotifPrompt(box);
 }
 
@@ -542,7 +721,7 @@ $("#instX").addEventListener("click",()=>{ localStorage.setItem("faza3ah_inst_di
 $("#iosClose").addEventListener("click",()=>$("#iosModal").classList.remove("open"));
 
 /* ---------- تشغيل ---------- */
-loadPackages(); subscribe(); updateBadge(); refreshInstall(); watchSession(); setInterval(watchSession,5000);
+loadPackages(); subscribe(); updateBadge(); refreshInstall(); watchSession(); setInterval(watchSession,5000); refreshBank();
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadPackages(); watchSession(); } });
 </script>
 </body>
