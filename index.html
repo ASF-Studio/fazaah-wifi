@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فزعة | باقات إنترنت مؤقتة</title>
+<meta name="description" content="فزعة: اشترِ باقة إنترنت مؤقتة واحصل على كود التفعيل فوراً.">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فزعة">
+<link rel="apple-touch-icon" id="appleIcon" href="">
+<link rel="manifest" id="manifestLink" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A; --navy2:#13305A; --green:#0F5132; --green2:#15803D; --mint:#E7F4EC;
+  --white:#fff; --bg:#F5F8F7; --text:#0B1F3A; --muted:#5B6B7F; --line:#DCE5E2; --danger:#B42318;
+  --shadow:0 8px 28px rgba(11,31,58,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Tajawal',-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);
+  padding-bottom:env(safe-area-inset-bottom);line-height:1.6;overflow-x:hidden}
+button,input{font-family:inherit}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,var(--green) 100%);color:#fff;
+  padding:calc(env(safe-area-inset-top) + 28px) 20px 64px;position:relative;overflow:hidden;text-align:center}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::before{width:260px;height:260px;top:-90px;left:-70px}
+.hero::after{width:180px;height:180px;bottom:-70px;right:-40px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:28px;animation:fadeDown .7s both}
+.logo svg{width:40px;height:40px}
+.hero p{max-width:460px;margin:12px auto 0;color:#CFE0DA;font-size:16px;animation:fadeDown .7s .15s both}
+.wifi{width:76px;height:76px;margin:18px auto 0;animation:fadeDown .7s .3s both}
+.wifi path{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round;animation:pulse 2s infinite}
+.wifi path:nth-child(2){animation-delay:.25s}.wifi path:nth-child(3){animation-delay:.5s}
+.wifi circle{fill:#4ADE80}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+main{max-width:980px;margin:-34px auto 0;padding:0 16px 40px;position:relative}
+.tabs{display:flex;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:5px;gap:5px;max-width:420px;margin:0 auto 22px}
+.tab{flex:1;border:0;background:transparent;padding:12px 8px;border-radius:12px;font-size:16px;font-weight:700;color:var(--muted);cursor:pointer;transition:.25s}
+.tab.active{background:var(--navy);color:#fff}
+.view{display:none}.view.active{display:block;animation:fadeUp .5s both}
+.live{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-size:14px;margin-bottom:16px}
+.dot{width:9px;height:9px;border-radius:50%;background:#9AA7B5}
+.dot.on{background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:2px solid transparent;border-radius:20px;padding:22px 20px;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .25s,border-color .25s,box-shadow .25s;animation:fadeUp .55s both;position:relative;overflow:hidden}
+.card:active{transform:scale(.98)}
+.card.selected{border-color:var(--green2);transform:translateY(-4px);box-shadow:0 14px 34px rgba(21,128,61,.22)}
+.card.selected::after{content:"✓";position:absolute;top:12px;left:12px;width:28px;height:28px;border-radius:50%;background:var(--green2);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;animation:pop .35s both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.card h3{margin:0 0 14px;font-size:20px;color:var(--navy)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--mint);color:var(--green);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+.chip.navy{background:#E8EEF7;color:var(--navy2)}
+.price{font-size:34px;font-weight:800;color:var(--green)}
+.price small{font-size:15px;color:var(--muted);font-weight:500;margin-right:4px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;cursor:pointer;
+  background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;margin-top:14px;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn.navy{background:linear-gradient(135deg,var(--navy),var(--navy2))}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.skeleton{height:200px;border-radius:20px;background:linear-gradient(90deg,#E9EFED 25%,#F6F9F8 50%,#E9EFED 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.notice{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--muted)}
+.notice.err{border-color:#F3B7B1;color:var(--danger);background:#FFF6F5}
+.panel{background:#fff;border-radius:20px;padding:24px 20px;box-shadow:var(--shadow);max-width:520px;margin:0 auto}
+.panel h2{margin:0 0 6px;font-size:22px}.panel p{margin:0 0 16px;color:var(--muted)}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
+input.f{width:100%;border:2px solid var(--line);border-radius:12px;padding:13px 14px;font-size:17px;background:#FAFCFB;color:var(--text);outline:none;transition:.2s}
+input.f:focus{border-color:var(--green2);background:#fff}
+input.code{text-align:center;letter-spacing:3px;font-weight:800;direction:ltr;text-transform:uppercase}
+.modal{position:fixed;inset:0;background:rgba(11,31,58,.55);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex;animation:fade .25s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+  animation:slide .35s cubic-bezier(.2,.9,.3,1) both;max-height:92vh;overflow:auto}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:26px}}
+@keyframes slide{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{margin:0 0 4px}.sum{background:var(--mint);border-radius:14px;padding:12px 14px;margin:10px 0 4px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.sum b{color:var(--green);font-size:20px}
+.err-t{color:var(--danger);font-size:14px;min-height:20px;margin-top:8px}
+.result{text-align:center;position:relative}
+.check{width:84px;height:84px;margin:0 auto 10px}
+.check circle{fill:none;stroke:var(--green2);stroke-width:5;stroke-dasharray:252;stroke-dashoffset:252;animation:draw .7s .1s forwards}
+.check path{fill:none;stroke:var(--green2);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.codebox{background:var(--navy);color:#fff;border-radius:16px;padding:18px;margin:14px 0;position:relative;overflow:hidden}
+.codebox small{color:#9FB4D0;display:block;margin-bottom:4px}
+.codebox .c{font-size:30px;font-weight:800;letter-spacing:4px;direction:ltr;word-break:break-all}
+.codebox::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);transform:translateX(-120%);animation:shine 2.4s .9s infinite}
+@keyframes shine{to{transform:translateX(120%)}}
+.timer{display:flex;justify-content:center;gap:10px;direction:ltr;margin:6px 0 4px}
+.tb{background:var(--mint);border-radius:14px;padding:10px 0;min-width:76px}
+.tb b{display:block;font-size:30px;color:var(--green);font-variant-numeric:tabular-nums}
+.tb span{font-size:12px;color:var(--muted)}
+.state{display:inline-block;padding:5px 14px;border-radius:999px;font-weight:800;font-size:14px;margin-bottom:8px}
+.state.ok{background:var(--mint);color:var(--green)}.state.bad{background:#FDECEA;color:var(--danger)}
+.conf{position:fixed;top:-12px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;
+  padding:12px 22px;border-radius:999px;opacity:0;transition:.3s;z-index:70;font-weight:700;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 30px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#fff"/><path d="M10 20a20 20 0 0 1 28 0M15 26a13 13 0 0 1 18 0M20 32a6 6 0 0 1 8 0" stroke="#0F5132" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="38" r="2.6" fill="#0B1F3A"/></svg>
+    فزعة
+  </div>
+  <p>باقات إنترنت مؤقتة بسرعات مختلفة. اختر باقتك، ادفع، واحصل على كود التفعيل في ثوانٍ.</p>
+  <svg class="wifi" viewBox="0 0 80 80" aria-hidden="true"><path d="M10 30a42 42 0 0 1 60 0"/><path d="M20 42a28 28 0 0 1 40 0"/><path d="M30 54a14 14 0 0 1 20 0"/><circle cx="40" cy="64" r="4"/></svg>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-view="packages" role="tab">الباقات</button>
+    <button class="tab" data-view="session" role="tab">جلستي</button>
+    <button class="tab" data-view="verify" role="tab">التحقق من كود</button>
+  </div>
+
+  <section id="packages" class="view active">
+    <div class="live"><span class="dot" id="liveDot"></span><span id="liveTxt">جاري الاتصال...</span></div>
+    <div class="grid" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <section id="session" class="view">
+    <div class="panel result" id="sessionBox"></div>
+  </section>
+
+  <section id="verify" class="view">
+    <div class="panel">
+      <h2>التحقق من الجلسة</h2>
+      <p>أدخل كود التفعيل لمعرفة حالة الجلسة والوقت المتبقي.</p>
+      <label for="vcode">كود التفعيل</label>
+      <input id="vcode" class="f code" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+      <button class="btn navy" id="vBtn">تحقق الآن</button>
+      <div class="err-t" id="vErr"></div>
+      <div id="vOut" class="result" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<footer>© فزعة — جميع الحقوق محفوظة</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" id="sheet">
+    <div id="orderForm">
+      <h2>تأكيد الطلب</h2>
+      <div class="sum"><span id="mName">—</span><b id="mPrice">—</b></div>
+      <div style="color:var(--muted);font-size:14px" id="mMeta"></div>
+      <label for="cName">الاسم</label>
+      <input id="cName" class="f" placeholder="اسمك الكريم" autocomplete="name">
+      <label for="cPhone">رقم الجوال</label>
+      <input id="cPhone" class="f" placeholder="05XXXXXXXX" inputmode="numeric" maxlength="10" autocomplete="tel" style="direction:ltr;text-align:right">
+      <div class="err-t" id="oErr"></div>
+      <button class="btn" id="payBtn">تأكيد الدفع والحصول على الكود</button>
+      <button class="btn ghost" id="cancelBtn">إلغاء</button>
+    </div>
+    <div id="orderDone" class="result hidden"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+
+/* ============ ضع بيانات مشروعك هنا ============ */
+const SUPABASE_URL = "https://YOUR-PROJECT-ID.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY";
+/* ============================================== */
+
+const $ = (s) => document.querySelector(s);
+const STORE = "faza3ah_session_v1";
+const configured = !SUPABASE_URL.includes("YOUR-PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR-ANON");
+const sb = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+let packages = [], selected = null, tick = null, vTick = null, busy = false;
+
+/* ---------- PWA: أيقونة + manifest ديناميكيان ---------- */
+(function pwa(){
+  const c = document.createElement("canvas"); c.width = c.height = 180;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0,0,180,180); g.addColorStop(0,"#0B1F3A"); g.addColorStop(1,"#0F5132");
+  x.fillStyle = g; x.fillRect(0,0,180,180);
+  x.strokeStyle = "#fff"; x.lineWidth = 12; x.lineCap = "round";
+  [[78,Math.PI*1.2,Math.PI*1.8],[52,Math.PI*1.2,Math.PI*1.8],[26,Math.PI*1.2,Math.PI*1.8]].forEach(([r,a,b])=>{x.beginPath();x.arc(90,125,r,a,b);x.stroke()});
+  x.fillStyle = "#4ADE80"; x.beginPath(); x.arc(90,125,9,0,7); x.fill();
+  const url = c.toDataURL("image/png");
+  $("#appleIcon").href = url;
+  const manifest = { name:"فزعة", short_name:"فزعة", lang:"ar", dir:"rtl", display:"standalone",
+    background_color:"#0B1F3A", theme_color:"#0B1F3A", start_url:".",
+    icons:[{src:url,sizes:"180x180",type:"image/png",purpose:"any maskable"}] };
+  $("#manifestLink").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"}));
+})();
+
+/* ---------- أدوات ---------- */
+function toast(t){ const e=$("#toast"); e.textContent=t; e.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("show"),2000); }
+function setLive(on, txt){ $("#liveDot").classList.toggle("on",on); $("#liveTxt").textContent=txt; }
+function fmtDur(m){ if(m<60) return m+" دقيقة"; if(m===60) return "ساعة"; if(m===120) return "ساعتان"; if(m%1440===0){const d=m/1440; return d===1?"يوم":d===2?"يومان":d+" أيام";} if(m%60===0) return (m/60)+" ساعات"; return Math.floor(m/60)+" س "+(m%60)+" د"; }
+function fmtPrice(p){ const n=Number(p); return Number.isInteger(n)?String(n):n.toFixed(2); }
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+function pad(n){ return String(n).padStart(2,"0"); }
+function showErr(box,msg){ box.textContent=msg; }
+function confetti(){
+  const cols=["#15803D","#4ADE80","#0B1F3A","#13305A","#fff","#BBF7D0"];
+  for(let i=0;i<46;i++){ const d=el("i","conf"); d.style.left=Math.random()*100+"vw"; d.style.background=cols[i%cols.length];
+    d.style.animationDuration=(1.6+Math.random()*1.6)+"s"; d.style.animationDelay=(Math.random()*.5)+"s";
+    d.style.borderRadius=Math.random()>.5?"50%":"2px"; document.body.appendChild(d); setTimeout(()=>d.remove(),3800); }
+}
+function errMsg(e){
+  const m=(e&&e.message)||"";
+  if(m.includes("NO_VOUCHER")) return "عذراً، نفدت الأكواد لهذه الباقة حالياً. جرّب باقة أخرى.";
+  if(m.includes("INVALID_PHONE")) return "رقم الجوال غير صحيح. مثال: 0512345678";
+  if(m.includes("INVALID_NAME")) return "يرجى إدخال الاسم.";
+  if(m.includes("PACKAGE_NOT_FOUND")) return "هذه الباقة لم تعد متاحة.";
+  return "حدث خطأ غير متوقع. حاول مرة أخرى.";
+}
+
+/* ---------- التبويبات ---------- */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===t.dataset.view));
+  if(t.dataset.view==="session") renderSession();
+}));
+
+/* ---------- الباقات ---------- */
+function renderPackages(){
+  const grid=$("#grid"); grid.replaceChildren();
+  if(!configured){ const n=el("div","notice err","لم يتم ضبط SUPABASE_URL و SUPABASE_ANON_KEY داخل ملف index.html بعد."); n.style.gridColumn="1/-1"; grid.appendChild(n); return; }
+  if(!packages.length){ const n=el("div","notice","لا توجد باقات متاحة حالياً."); n.style.gridColumn="1/-1"; grid.appendChild(n); return; }
+  packages.forEach((p,i)=>{
+    const c=el("article","card"+(selected&&selected.id===p.id?" selected":""));
+    c.style.animationDelay=(i*70)+"ms"; c.tabIndex=0;
+    c.appendChild(el("h3","",p.name));
+    const meta=el("div","meta");
+    meta.appendChild(el("span","chip","⏱ "+fmtDur(p.duration_minutes)));
+    meta.appendChild(el("span","chip navy","⚡ "+p.speed_mbps+" Mbps"));
+    c.appendChild(meta);
+    const pr=el("div","price",fmtPrice(p.price)); pr.appendChild(el("small","","ريال")); c.appendChild(pr);
+    const b=el("button","btn","اشترك الآن"); b.type="button";
+    b.addEventListener("click",(ev)=>{ ev.stopPropagation(); select(p); openModal(); });
+    c.appendChild(b);
+    c.addEventListener("click",()=>select(p));
+    grid.appendChild(c);
+  });
+}
+function select(p){ selected=p; document.querySelectorAll(".card").forEach((c,i)=>c.classList.toggle("selected",packages[i]&&packages[i].id===p.id)); }
+
+async function loadPackages(){
+  if(!configured){ renderPackages(); setLive(false,"غير متصل"); return; }
+  const { data, error } = await sb.from("packages").select("id,name,duration_minutes,speed_mbps,price,sort_order")
+    .eq("is_active",true).order("sort_order",{ascending:true}).order("price",{ascending:true});
+  if(error){ const g=$("#grid"); g.replaceChildren(); const n=el("div","notice err","تعذر تحميل الباقات. تحقق من الاتصال وإعدادات Supabase."); n.style.gridColumn="1/-1"; g.appendChild(n); setLive(false,"خطأ في الاتصال"); return; }
+  packages=data||[];
+  if(selected){ selected=packages.find(p=>p.id===selected.id)||null; if(!selected) closeModal(); else if($("#modal").classList.contains("open")) fillModal(); }
+  renderPackages();
+}
+function subscribe(){
+  if(!configured) return;
+  sb.channel("packages-live").on("postgres_changes",{event:"*",schema:"public",table:"packages"},()=>loadPackages())
+    .subscribe((st)=>{ if(st==="SUBSCRIBED") setLive(true,"الأسعار والباقات محدّثة مباشرة"); else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED") setLive(false,"انقطع التحديث المباشر، جاري إعادة المحاولة"); });
+}
+
+/* ---------- نافذة الطلب ---------- */
+function fillModal(){
+  $("#mName").textContent=selected.name; $("#mPrice").textContent=fmtPrice(selected.price)+" ريال";
+  $("#mMeta").textContent=fmtDur(selected.duration_minutes)+" • "+selected.speed_mbps+" Mbps";
+}
+function openModal(){
+  if(!selected) return;
+  fillModal(); $("#oErr").textContent=""; $("#orderForm").classList.remove("hidden"); $("#orderDone").classList.add("hidden");
+  $("#modal").classList.add("open"); $("#modal").setAttribute("aria-hidden","false");
+  setTimeout(()=>$("#cName").focus(),350);
+}
+function closeModal(){ $("#modal").classList.remove("open"); $("#modal").setAttribute("aria-hidden","true"); }
+$("#cancelBtn").addEventListener("click",closeModal);
+$("#modal").addEventListener("click",(e)=>{ if(e.target.id==="modal") closeModal(); });
+$("#cPhone").addEventListener("input",(e)=>{ e.target.value=e.target.value.replace(/[^0-9]/g,""); });
+
+$("#payBtn").addEventListener("click",async()=>{
+  if(busy||!selected) return;
+  const name=$("#cName").value.trim(), phone=$("#cPhone").value.trim();
+  if(name.length<2){ showErr($("#oErr"),"يرجى إدخال الاسم."); return; }
+  if(!/^05[0-9]{8}$/.test(phone)){ showErr($("#oErr"),"رقم الجوال يجب أن يبدأ بـ 05 ويتكون من 10 أرقام."); return; }
+  busy=true; const btn=$("#payBtn"); btn.disabled=true; btn.textContent="جاري المعالجة..."; $("#oErr").textContent="";
+  const { data, error } = await sb.rpc("purchase_package",{ p_package_id:selected.id, p_name:name, p_phone:phone });
+  busy=false; btn.disabled=false; btn.textContent="تأكيد الدفع والحصول على الكود";
+  if(error||!data||!data.length){ showErr($("#oErr"),errMsg(error)); return; }
+  const r=data[0];
+  const sess={ code:r.out_code, pkg:r.out_package_name, endsAt:Date.now()+r.out_remaining*1000, order:r.out_order_id };
+  localStorage.setItem(STORE,JSON.stringify(sess));
+  showDone(sess);
+});
+
+function showDone(sess){
+  $("#orderForm").classList.add("hidden");
+  const box=$("#orderDone"); box.classList.remove("hidden"); buildSessionView(box,sess,true); confetti();
+}
+
+/* ---------- عرض الجلسة والعداد ---------- */
+function timerBlock(){
+  const t=el("div","timer");
+  [["h","ساعة"],["m","دقيقة"],["s","ثانية"]].forEach(([k,l])=>{ const b=el("div","tb"); const n=el("b","","00"); n.dataset.k=k; b.appendChild(n); b.appendChild(el("span","",l)); t.appendChild(b); });
+  return t;
+}
+function runTimer(root,endsAt,onEnd,slot){
+  const upd=()=>{
+    let s=Math.max(0,Math.floor((endsAt-Date.now())/1000));
+    root.querySelector('[data-k="h"]').textContent=pad(Math.floor(s/3600));
+    root.querySelector('[data-k="m"]').textContent=pad(Math.floor(s%3600/60));
+    root.querySelector('[data-k="s"]').textContent=pad(s%60);
+    if(s<=0){ clearInterval(slot.id); onEnd&&onEnd(); }
+  };
+  clearInterval(slot.id); upd(); slot.id=setInterval(upd,1000);
+}
+const tSlot={id:0}, vSlot={id:0};
+
+function buildSessionView(box,sess,fresh){
+  box.replaceChildren();
+  const live=sess.endsAt>Date.now();
+  if(fresh){
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 84 84"); svg.setAttribute("class","check");
+    svg.innerHTML='<circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-24"/>'; box.appendChild(svg);
+    box.appendChild(el("h2","","تم الدفع بنجاح"));
+    box.appendChild(el("p","","هذا هو كود التفعيل الخاص بك. أدخله في صفحة الاتصال بالشبكة."));
+  } else {
+    box.appendChild(el("span","state "+(live?"ok":"bad"),live?"جلسة نشطة":"انتهت الجلسة"));
+    box.appendChild(el("h2","",sess.pkg));
+  }
+  const cb=el("div","codebox"); cb.appendChild(el("small","","كود التفعيل")); cb.appendChild(el("div","c",sess.code)); box.appendChild(cb);
+  const cp=el("button","btn","نسخ الكود"); cp.type="button";
+  cp.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(sess.code); }catch(_){ const t=document.createElement("textarea"); t.value=sess.code; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); } cp.textContent="تم النسخ ✓"; toast("تم نسخ الكود"); setTimeout(()=>cp.textContent="نسخ الكود",1800); });
+  box.appendChild(cp);
+  box.appendChild(el("p","","الوقت المتبقي")).style.margin="16px 0 0";
+  const tm=timerBlock(); box.appendChild(tm);
+  const end=el("p","","انتهت صلاحية هذا الكود."); end.classList.add("hidden"); end.style.color="var(--danger)"; box.appendChild(end);
+  runTimer(box,sess.endsAt,()=>{ end.classList.remove("hidden"); },tSlot);
+  if(fresh){ const c=el("button","btn ghost","إغلاق"); c.type="button"; c.addEventListener("click",closeModal); box.appendChild(c); }
+}
+function renderSession(){
+  const box=$("#sessionBox"); let s=null;
+  try{ s=JSON.parse(localStorage.getItem(STORE)||"null"); }catch(_){}
+  if(!s){ clearInterval(tSlot.id); box.replaceChildren(el("h2","","لا توجد جلسة حالية"),el("p","","بعد شرائك لباقة ستظهر جلستك هنا مع العداد التنازلي.")); return; }
+  buildSessionView(box,s,false);
+}
+
+/* ---------- التحقق من الكود ---------- */
+async function verify(){
+  const code=$("#vcode").value.trim().toUpperCase(), out=$("#vOut"); $("#vErr").textContent=""; out.replaceChildren(); clearInterval(vSlot.id);
+  if(!code){ showErr($("#vErr"),"أدخل كود التفعيل."); return; }
+  if(!configured){ showErr($("#vErr"),"لم يتم ضبط بيانات Supabase."); return; }
+  const b=$("#vBtn"); b.disabled=true; b.textContent="جاري التحقق...";
+  const { data, error } = await sb.rpc("check_voucher",{ p_code:code });
+  b.disabled=false; b.textContent="تحقق الآن";
+  if(error||!data||!data.length){ showErr($("#vErr"),"تعذر التحقق. حاول مرة أخرى."); return; }
+  const r=data[0];
+  if(r.out_status==="invalid"){ out.appendChild(el("span","state bad","كود غير صحيح")); return; }
+  if(r.out_status==="unused"){ out.appendChild(el("span","state ok","كود صحيح وغير مستخدم")); out.appendChild(el("p","",r.out_package_name||"")); return; }
+  const live=r.out_status==="active";
+  out.appendChild(el("span","state "+(live?"ok":"bad"),live?"جلسة نشطة":"انتهت الجلسة"));
+  out.appendChild(el("h3","",r.out_package_name||""));
+  if(live){ out.appendChild(el("p","","الوقت المتبقي")); out.appendChild(timerBlock()); runTimer(out,Date.now()+r.out_remaining*1000,()=>{ verify(); },vSlot); }
+}
+$("#vBtn").addEventListener("click",verify);
+$("#vcode").addEventListener("keydown",(e)=>{ if(e.key==="Enter") verify(); });
+
+/* ---------- تشغيل ---------- */
+loadPackages(); subscribe();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) loadPackages(); });
+</script>
+</body>
+</html>
